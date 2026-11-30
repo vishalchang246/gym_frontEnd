@@ -1,0 +1,139 @@
+.gym-navbar {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  padding: 14px 0;
+}
+
+.gym-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #10233d !important;
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.gym-brand:hover {
+  color: #10233d !important;
+}
+
+.gym-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 10px 22px rgba(14, 165, 233, 0.18);
+}
+
+.gym-navbar .nav-link {
+  color: #1d3557 !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  margin: 0 8px;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-link-button {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0.75rem;
+}
+
+.gym-navbar .nav-link:hover,
+.gym-navbar .nav-link.active,
+.nav-link-button:hover {
+  color: #0ea5e9 !important;
+}
+
+.nav-login-btn {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #fff !important;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-left: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-login-btn:hover {
+  color: #fff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(14, 165, 233, 0.22);
+}
+
+.gym-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gym-search .form-control {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: #f8fbff;
+  color: #10233d;
+  min-width: 180px;
+  height: 42px;
+  padding-left: 16px;
+}
+
+.gym-search .form-control::placeholder {
+  color: #64748b;
+}
+
+.gym-search .form-control:focus {
+  border-color: rgba(14, 165, 233, 0.8);
+  box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.15);
+}
+
+.gym-search-btn {
+  background: linear-gradient(135deg, #10233d, #1d4f7a);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-weight: 700;
+}
+
+.gym-search-btn:hover {
+  background: linear-gradient(135deg, #1d4f7a, #10233d);
+  color: #fff;
+}
+
+.navbar-toggler {
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  border-radius: 10px;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(16,35,61,1)' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+@media (max-width: 991px) {
+  .gym-navbar {
+    padding: 12px 0;
+  }
+
+  .nav-login-btn {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  .gym-search {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .gym-search .form-control {
+    flex: 1;
+  }
+}

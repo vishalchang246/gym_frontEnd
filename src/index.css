@@ -1,0 +1,37 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-soft: #fff5f2;
+  --bg-white: #ffffff;
+  --primary: #e11d48;
+  --primary-deep: #991b36;
+  --secondary: #f97316;
+  --accent: #fb7185;
+  --navy: #2d1418;
+  --muted: #7a4d52;
+  --line: rgba(45, 20, 24, 0.08);
+  --shadow: rgba(225, 29, 72, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #fff7f5 0%, #fff0ee 100%);
+  color: var(--navy);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}

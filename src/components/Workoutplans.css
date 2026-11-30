@@ -1,0 +1,492 @@
+.workout-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(114, 220, 247, 0.28), transparent 28rem),
+    radial-gradient(circle at 92% 38%, rgba(162, 239, 205, 0.24), transparent 26rem),
+    linear-gradient(180deg, #f3fbff, #eaf5f8 58%, #f7fbfc);
+  color: #17364b;
+  padding: 32px 20px 60px;
+}
+
+.workout-header {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: slideInUp 0.7s ease both;
+}
+
+.workout-back-btn {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #e9f9ff, #eff6ff);
+  border: 1px solid rgba(28, 91, 119, 0.18);
+  color: #17364b;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(28, 91, 119, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.workout-back-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #f5fcff, #edf7ff);
+  box-shadow: 0 12px 24px rgba(28, 91, 119, 0.14);
+  color: #0c607d;
+}
+
+.workout-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workout-kicker,
+.mini-label {
+  display: inline-block;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #087b9e;
+}
+
+.workout-title-wrap h1 {
+  margin: 0;
+  color: #12364d;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  font-weight: 900;
+}
+
+.workout-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.workout-hero {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(65, 156, 185, 0.2);
+  border-radius: 28px;
+  padding: 28px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 22px 50px rgba(28, 91, 119, 0.12);
+  margin-bottom: 28px;
+  animation: slideInUp 0.8s ease 0.12s both;
+}
+
+.workout-hero h2 {
+  margin: 8px 0 0;
+  color: #17364b;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 800;
+}
+
+.workout-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  background: linear-gradient(135deg, #ff9f43 0%, #ff6b6b 100%);
+  border: none;
+  color: #fff;
+  border-radius: 999px;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(255, 107, 107, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.workout-primary-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 32px rgba(255, 107, 107, 0.36);
+  filter: brightness(1.06);
+  color: #fff;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.facilities-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.plan-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 26px 22px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.facility-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0;
+  border-color: rgba(105, 176, 197, 0.3);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(241, 250, 252, 0.98));
+  box-shadow: 0 18px 38px rgba(28, 91, 119, 0.12);
+}
+
+.plan-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #2cc8ff, transparent);
+}
+
+.plan-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 12% -30% 12%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(143, 227, 255, 0.18), transparent 68%);
+  filter: blur(22px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.plan-card.blue::before {
+  background: linear-gradient(90deg, #2cc8ff, #2d7df6);
+}
+
+.plan-card.green::before {
+  background: linear-gradient(90deg, #2ee5a5, #1bbd8c);
+}
+
+.plan-card.orange::before {
+  background: linear-gradient(90deg, #ffb454, #ff7a18);
+}
+
+.facility-illustration {
+  position: relative;
+  display: grid;
+  min-height: 184px;
+  overflow: hidden;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 70%, rgba(44, 200, 255, 0.2), transparent 46%),
+    linear-gradient(145deg, rgba(40, 92, 112, 0.68), rgba(11, 35, 48, 0.2));
+}
+
+.facility-card.green .facility-illustration {
+  background:
+    radial-gradient(circle at 50% 70%, rgba(46, 229, 165, 0.22), transparent 46%),
+    linear-gradient(145deg, rgba(35, 91, 72, 0.68), rgba(11, 35, 35, 0.2));
+}
+
+.facility-card.orange .facility-illustration {
+  background:
+    radial-gradient(circle at 50% 70%, rgba(255, 180, 84, 0.24), transparent 46%),
+    linear-gradient(145deg, rgba(104, 70, 38, 0.68), rgba(42, 30, 21, 0.2));
+}
+
+.facility-illustration::after {
+  position: absolute;
+  right: 18%;
+  bottom: 20px;
+  left: 18%;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(143, 227, 255, 0.55);
+  box-shadow: 0 0 18px 5px rgba(44, 200, 255, 0.18);
+  content: "";
+}
+
+.facility-illustration img {
+  position: relative;
+  z-index: 1;
+  width: 140px;
+  height: 130px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.28));
+  animation: facility-cartoon-bob 3s ease-in-out infinite;
+  transition: transform 0.35s ease;
+}
+
+.facility-card:hover .facility-illustration img {
+  transform: translateY(-9px) rotate(-5deg) scale(1.1);
+}
+
+.facility-category {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  padding: 7px 11px;
+  border: 1px solid rgba(143, 227, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(7, 25, 35, 0.72);
+  color: #b9efff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.facility-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 22px;
+}
+
+.facility-content h3 {
+  margin: 0 0 10px;
+  color: #17364b;
+  font-size: 1.45rem;
+  font-weight: 850;
+}
+
+.plan-description {
+  color: #506d7b;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.facility-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: grid;
+  gap: 9px;
+}
+
+.facility-highlights li {
+  position: relative;
+  padding-left: 22px;
+  color: #365869;
+  font-size: 0.9rem;
+}
+
+.facility-highlights li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #1687a9;
+  font-weight: 900;
+}
+
+.plan-select-btn {
+  width: 100%;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff8a5b 0%, #ff5d73 100%);
+  border: 1px solid rgba(255, 130, 92, 0.5);
+  color: #fff;
+  padding: 12px 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-top: auto;
+  box-shadow: 0 10px 20px rgba(255, 109, 94, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease, background 0.25s ease;
+}
+
+.plan-select-btn:hover {
+  border-color: rgba(255, 123, 74, 0.7);
+  background: linear-gradient(135deg, #ff9b63 0%, #ff4d67 100%);
+  box-shadow: 0 14px 26px rgba(255, 109, 94, 0.28);
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.plan-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 26px 48px rgba(28, 91, 119, 0.2);
+  border-color: rgba(60, 164, 194, 0.55);
+}
+
+.plan-card:hover::after {
+  opacity: 1;
+}
+
+.equipment-section {
+  margin-top: 68px;
+}
+
+.equipment-heading {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.equipment-heading h2 {
+  margin: 8px 0;
+  color: #12364d;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 900;
+}
+
+.equipment-heading p {
+  margin: 0;
+  color: #506d7b;
+}
+
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.equipment-card {
+  overflow: hidden;
+  padding: 18px;
+  border: 1px solid rgba(105, 176, 197, 0.3);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 36px rgba(28, 91, 119, 0.1);
+  text-align: center;
+  animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.equipment-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 24px 42px rgba(28, 91, 119, 0.18);
+}
+
+.equipment-image {
+  height: 150px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #e6f7fc, #f8fcfd);
+}
+
+.equipment-card.green .equipment-image {
+  background: linear-gradient(145deg, #e7f8ee, #f8fcf9);
+}
+
+.equipment-card.orange .equipment-image {
+  background: linear-gradient(145deg, #fff1dc, #fffbf5);
+}
+
+.equipment-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.equipment-card:hover .equipment-image img {
+  transform: scale(1.08);
+}
+
+.equipment-card h3 {
+  margin: 0 0 7px;
+  color: #17364b;
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.equipment-card p {
+  margin: 0;
+  color: #506d7b;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes facility-cartoon-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@media (max-width: 920px) {
+  .facilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .equipment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workout-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-section {
+    margin-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workout-header,
+  .workout-hero,
+  .plan-card,
+  .equipment-card,
+  .facility-illustration img {
+    animation: none;
+  }
+
+  .plan-card,
+  .equipment-card,
+  .facility-illustration img,
+  .equipment-image img,
+  .plan-select-btn {
+    transition: none;
+  }
+}

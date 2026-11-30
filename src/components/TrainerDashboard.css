@@ -1,0 +1,230 @@
+.trainer-dashboard-layout .dashboard-page-heading {
+	animation: trainer-content-enter 0.55s ease-out both;
+}
+
+.trainer-welcome-banner {
+	position: relative;
+	display: flex;
+	min-height: 210px;
+	align-items: center;
+	overflow: hidden;
+	padding: 28px 34px;
+	margin: 12px 0 24px;
+	border: 1px solid rgba(121, 201, 135, 0.28);
+	border-radius: 20px;
+	background:
+		radial-gradient(circle at 80% 45%, rgba(121, 201, 135, 0.2), transparent 34%),
+		linear-gradient(120deg, rgba(17, 19, 18, 0.97), rgba(32, 55, 39, 0.95) 62%, rgba(40, 92, 59, 0.9));
+	box-shadow: 0 20px 44px rgba(0, 0, 0, 0.2);
+	animation: trainer-content-enter 0.7s 0.08s ease-out both;
+}
+
+.trainer-welcome-banner::after {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #285c3b, #79c987 55%, #a83243);
+	content: "";
+	transform: scaleX(0);
+	transform-origin: left;
+	animation: trainer-banner-line 0.9s 0.45s ease-out forwards;
+}
+
+.trainer-welcome-copy {
+	position: relative;
+	z-index: 1;
+	max-width: 62%;
+}
+
+.trainer-welcome-copy h2 {
+	margin: 9px 0;
+	color: #f2f4f2;
+	font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+	line-height: 1.15;
+}
+
+.trainer-welcome-copy p {
+	margin: 0;
+	color: #c8d7cb;
+}
+
+.trainer-welcome-art {
+	position: absolute;
+	inset: 0 10px 0 auto;
+	width: min(42%, 330px);
+}
+
+.trainer-cartoon {
+	position: absolute;
+	object-fit: contain;
+	filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.25));
+}
+
+.trainer-cartoon-barbell {
+	right: 112px;
+	bottom: 17px;
+	width: 172px;
+	height: 144px;
+	animation: trainer-cartoon-bounce 3.2s ease-in-out infinite;
+}
+
+.trainer-cartoon-member {
+	right: 0;
+	bottom: 20px;
+	width: 112px;
+	height: 118px;
+	animation: trainer-cartoon-float 3.6s 0.35s ease-in-out infinite;
+}
+
+.trainer-art-spark {
+	position: absolute;
+	z-index: 1;
+	color: #f3b1ba;
+	font-size: 1.35rem;
+	animation: trainer-sparkle 2s ease-in-out infinite;
+}
+
+.trainer-art-spark-one { top: 32px; right: 70px; }
+.trainer-art-spark-two { bottom: 32px; right: 246px; color: #a9e7b5; animation-delay: 0.7s; }
+
+.trainer-dashboard-layout .stats-grid .stat-card {
+	position: relative;
+	overflow: hidden;
+	padding-right: 82px;
+	animation: trainer-card-enter 0.55s ease-out both;
+	transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.trainer-dashboard-layout .stats-grid .stat-card:nth-child(2) { animation-delay: 0.1s; }
+.trainer-dashboard-layout .stats-grid .stat-card:nth-child(3) { animation-delay: 0.2s; }
+
+.trainer-dashboard-layout .stats-grid .stat-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 22px 38px rgba(0, 0, 0, 0.2);
+}
+
+.trainer-stat-cartoon {
+	position: absolute;
+	right: 8px;
+	bottom: 0;
+	width: 72px;
+	height: 76px;
+	object-fit: contain;
+	filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.22));
+	animation: trainer-cartoon-float 3.8s ease-in-out infinite;
+}
+
+.trainer-dashboard-layout .stats-grid .stat-card:nth-child(2) .trainer-stat-cartoon {
+	animation-delay: 0.55s;
+}
+
+.trainer-dashboard-layout .stats-grid .stat-card:nth-child(3) .trainer-stat-cartoon {
+	animation-delay: 1s;
+}
+
+.trainer-dashboard-layout > .dashboard > table,
+.trainer-dashboard-layout .trainer-action-grid,
+.trainer-dashboard-layout #schedule {
+	animation: trainer-content-enter 0.65s ease-out both;
+}
+
+.trainer-dashboard-layout .trainer-panel {
+	transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.trainer-dashboard-layout .trainer-panel:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 22px 42px rgba(0, 0, 0, 0.2);
+}
+
+.trainer-action-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.trainer-action-heading img {
+	width: 64px;
+	height: 64px;
+	flex: 0 0 64px;
+	object-fit: contain;
+	filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.2));
+	animation: trainer-cartoon-bounce 3.4s ease-in-out infinite;
+	transition: transform 0.25s ease;
+}
+
+.trainer-action-heading img:hover { transform: rotate(-8deg) scale(1.08); }
+
+.trainer-dashboard-layout .trainer-action-form button {
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trainer-dashboard-layout .trainer-action-form button:not(:disabled):hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 24px rgba(40, 92, 59, 0.32);
+}
+
+@keyframes trainer-content-enter {
+	from { opacity: 0; transform: translateY(12px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes trainer-card-enter {
+	from { opacity: 0; transform: translateY(16px) scale(0.98); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes trainer-cartoon-bounce {
+	0%, 100% { transform: translateY(2px) rotate(-2deg); }
+	50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes trainer-cartoon-float {
+	0%, 100% { transform: translateY(3px) rotate(2deg); }
+	50% { transform: translateY(-8px) rotate(-3deg); }
+}
+
+@keyframes trainer-sparkle {
+	0%, 100% { opacity: 0.45; transform: scale(0.8) rotate(0); }
+	50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+}
+
+@keyframes trainer-banner-line {
+	to { transform: scaleX(1); }
+}
+
+.app-theme-light .trainer-dashboard-layout .trainer-welcome-banner {
+	border-color: rgba(40, 92, 59, 0.2);
+	background:
+		radial-gradient(circle at 80% 45%, rgba(121, 201, 135, 0.24), transparent 34%),
+		linear-gradient(120deg, rgba(248, 250, 248, 0.98), rgba(226, 238, 228, 0.97) 62%, rgba(211, 231, 215, 0.96));
+	box-shadow: 0 18px 36px rgba(25, 45, 31, 0.12);
+}
+
+.app-theme-light .trainer-dashboard-layout .trainer-welcome-copy h2 { color: #202321; }
+.app-theme-light .trainer-dashboard-layout .trainer-welcome-copy p { color: #536057; }
+
+@media (max-width: 700px) {
+	.trainer-welcome-banner { min-height: 230px; padding: 24px; }
+	.trainer-welcome-copy { max-width: 76%; padding-bottom: 72px; }
+	.trainer-welcome-art { inset: auto 0 0 auto; width: 52%; height: 132px; }
+	.trainer-cartoon-barbell { right: 78px; bottom: 4px; width: 132px; height: 112px; }
+	.trainer-cartoon-member { right: 0; bottom: 4px; width: 84px; height: 96px; }
+	.trainer-art-spark-one { top: 0; right: 44px; }
+	.trainer-art-spark-two { bottom: 12px; right: 170px; }
+	.trainer-stat-cartoon { width: 58px; height: 62px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.trainer-dashboard-layout *,
+	.trainer-dashboard-layout *::before,
+	.trainer-dashboard-layout *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
