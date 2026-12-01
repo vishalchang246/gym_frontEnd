@@ -8,4 +8,3 @@ export function useTheme() {
   }
   return themeContext;
 }
-https://github.com/vishalchang246/gym_frontEnd.git
